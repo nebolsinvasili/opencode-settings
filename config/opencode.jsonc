@@ -1,6 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
 
+  // По умолчанию — бесплатная модель OpenCode (каталог opencode/*).
+  // Другие бесплатные модели можно выбрать в /models.
+  "model": "opencode/deepseek-v4.1-flash-free",
+
   // Оболочка для терминальных инструментов.
   "shell": "/bin/zsh",
 

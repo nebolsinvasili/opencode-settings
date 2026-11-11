@@ -62,6 +62,7 @@ main() {
 
     if [[ "$PACKAGES_ONLY" != true ]]; then
         "$SCRIPT_DIR/scripts/link-config.sh"
+        "$SCRIPT_DIR/scripts/free-models.sh" --enable
     fi
 
     log_ok "Готово."

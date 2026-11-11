@@ -51,15 +51,36 @@ cd ~/repo/opencode-settings
 `config/` каталоги `agents/`, `commands/`, `skills/` — они тоже будут
 подключены симлинками.
 
+## Бесплатные модели OpenCode
+
+По умолчанию выбрана бесплатная модель `opencode/deepseek-v4.1-flash-free`.
+Другие бесплатные модели каталога `opencode/*` доступны в `/models` без
+API-ключа.
+
+Бесплатные модели скрываются, только если служба запущена с
+`OPENCODE_DISABLE_FREE_MODELS=1` (или переменная задана в окружении).
+Проверить и снять эту настройку:
+
+```bash
+make free-models   # проверка + снятие блокировки в конфигурации службы
+make models        # список доступных моделей opencode/*
+```
+
+Учтите: часть бесплатных моделей может использовать запросы для обучения
+или иметь ограничения по регионам — подробности в
+[документации Console](https://opencode.ai/docs/console/models/#free-models).
+
 ## Команды
 
 ```bash
-make            # справка
-make install    # пакеты + конфигурация
-make packages   # только пакеты
-make link       # только конфигурация
-make unlink     # удалить симлинки
-make check      # синтаксис Bash и валидация JSON
+make               # справка
+make install       # пакеты + конфигурация
+make packages      # только пакеты
+make link          # только конфигурация
+make unlink        # удалить симлинки
+make check         # синтаксис Bash и валидация JSON
+make free-models   # проверить и включить бесплатные модели
+make models        # показать модели opencode/*
 ```
 
 Опции `install.sh`:

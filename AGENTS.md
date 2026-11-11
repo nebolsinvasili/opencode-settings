@@ -13,13 +13,19 @@
 - `scripts/link-config.sh` — симлинки каждого элемента `config/` в
   `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`; `--unlink` удаляет только
   ссылки, ведущие в этот репозиторий.
+- `scripts/free-models.sh` — проверка бесплатных моделей `opencode/*`,
+  список и снятие `OPENCODE_DISABLE_FREE_MODELS` в конфигурации службы
+  (`--check`, `--list`, `--enable`). `install.sh` вызывает `--enable`
+  после подключения конфигурации.
 - `scripts/check.sh` — `bash -n` для всех скриптов, `jq` для `cli.json` и
   для `opencode.jsonc` после удаления строк-комментариев.
 - `lib/common.sh` — цвета, `log_*`, `die`, `require_command`, `aur_helper`,
   `backup_path`. Подключается через guard.
 - `config/opencode.jsonc` — глобальные настройки OpenCode (JSONC,
   комментарии только целыми строками, без висячих запятых — так их
-  проверяет `check.sh`).
+  проверяет `check.sh`). Модель по умолчанию — бесплатная
+  `opencode/deepseek-v4.1-flash-free`; не добавляйте платные модели по
+  умолчанию.
 - `config/cli.json` — настройки TUI (строгий JSON).
 
 ## Соглашения
