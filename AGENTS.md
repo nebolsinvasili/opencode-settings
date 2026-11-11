@@ -1,0 +1,48 @@
+# AGENTS.md
+
+Проект для установки OpenCode v2 на Arch Linux и хранения глобальной
+конфигурации. Bash без системы сборки и тестов; проверка — `make check`.
+
+## Структура
+
+- `install.sh` — точка входа: пакеты + подключение конфигурации, флаги
+  `--link-only` и `--packages-only`.
+- `scripts/install-packages.sh` — установка `opencode` (extra) и
+  `opencode-desktop-bin` (AUR); `--beta` переключает CLI на AUR-пакет
+  `opencode-beta`. Имена пакетов задаются здесь.
+- `scripts/link-config.sh` — симлинки каждого элемента `config/` в
+  `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`; `--unlink` удаляет только
+  ссылки, ведущие в этот репозиторий.
+- `scripts/check.sh` — `bash -n` для всех скриптов, `jq` для `cli.json` и
+  для `opencode.jsonc` после удаления строк-комментариев.
+- `lib/common.sh` — цвета, `log_*`, `die`, `require_command`, `aur_helper`,
+  `backup_path`. Подключается через guard.
+- `config/opencode.jsonc` — глобальные настройки OpenCode (JSONC,
+  комментарии только целыми строками, без висячих запятых — так их
+  проверяет `check.sh`).
+- `config/cli.json` — настройки TUI (строгий JSON).
+
+## Соглашения
+
+- Скрипты — только Bash, `set -euo pipefail`, комментарии, сообщения и
+  справка на русском.
+- Пути не хардкодить: `SCRIPT_DIR` от `BASH_SOURCE[0]`, корень проекта —
+  `$SCRIPT_DIR/..`.
+- Точки входа заканчиваются на `main "$@"`; общие функции — в `lib/common.sh`.
+- Конфигурацию не копировать, а только симлинковать: источник истины —
+  `config/` в репозитории.
+- Перед изменением конфигов сверяться с документацией
+  <https://opencode.ai/docs/config/> и <https://opencode.ai/docs/cli/config/>;
+  не добавлять поля, которых нет в схеме.
+- Существующие файлы в приёмнике не удалять: `link-config.sh` делает
+  резервную копию с суффиксом `.bak.<дата>-<время>`.
+
+## Проверка
+
+```bash
+make check
+```
+
+Установка пакетов требует сети и `sudo`; в неинтерактивной среде её не
+запускать. Проверить подключение конфигурации можно через `make link` и
+`ls -l ~/.config/opencode`.
