@@ -17,6 +17,19 @@
   список и снятие `OPENCODE_DISABLE_FREE_MODELS` в конфигурации службы
   (`--check`, `--list`, `--enable`). `install.sh` вызывает `--enable`
   после подключения конфигурации.
+- `scripts/add-provider.sh` — интерактивное добавление провайдеров и
+  моделей с API-ключом: встроенных из каталога (ключ в env службы) и
+  кастомных OpenAI-совместимых (запись в `providers/providers.json`).
+  Ключи сохраняются через `opencode service set env`, в конфиге —
+  `{env:...}`; секреты в репозиторий не попадают.
+  `opencode service set env` сам перезапускает службу; не вызывайте
+  `service restart` повторно.
+- `scripts/render-providers.sh` — переносит `providers/providers.json`
+  в блок между маркерами `// providers:begin` и `// providers:end` в
+  `config/opencode.jsonc`. Вызывается из `link-config.sh` и
+  `add-provider.sh`; вручную — `make render`.
+- `providers/providers.json` — реестр кастомных провайдеров (строгий JSON,
+  без секретов), источник для блока провайдеров.
 - `scripts/check.sh` — `bash -n` для всех скриптов, `jq` для `cli.json` и
   для `opencode.jsonc` после удаления строк-комментариев.
 - `lib/common.sh` — цвета, `log_*`, `die`, `require_command`, `aur_helper`,
@@ -26,6 +39,11 @@
   проверяет `check.sh`). Модель по умолчанию — бесплатная
   `opencode/deepseek-v4.1-flash-free`; не добавляйте платные модели по
   умолчанию.
+- Блок между `// providers:begin` и `// providers:end` в
+  `config/opencode.jsonc` генерируется `render-providers.sh`. Не
+  редактируйте его вручную: меняйте `providers/providers.json`.
+- Секреты и API-ключи не хранить в репозитории. Использовать
+  `opencode service set env` и подстановку `{env:VAR}` в конфиге.
 - `config/cli.json` — настройки TUI (строгий JSON).
 
 ## Соглашения

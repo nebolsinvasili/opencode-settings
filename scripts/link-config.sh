@@ -91,6 +91,10 @@ link_entry() {
 }
 
 main() {
+    if [[ "$MODE" == "link" && -x "$SCRIPT_DIR/render-providers.sh" ]]; then
+        "$SCRIPT_DIR/render-providers.sh"
+    fi
+
     mkdir -p -- "$CONFIG_DST"
 
     local entries=()

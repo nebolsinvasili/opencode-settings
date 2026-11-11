@@ -1,4 +1,7 @@
 {
+  // providers:begin
+  // providers:end
+
   "$schema": "https://opencode.ai/config.json",
 
   // По умолчанию — бесплатная модель OpenCode (каталог opencode/*).
