@@ -7,9 +7,10 @@
 
 - `install.sh` — точка входа: пакеты + подключение конфигурации, флаги
   `--link-only` и `--packages-only`.
-- `scripts/install-packages.sh` — установка `opencode` (extra) и
-  `opencode-desktop-bin` (AUR); `--beta` переключает CLI на AUR-пакет
-  `opencode-beta`. Имена пакетов задаются здесь.
+- `scripts/install-packages.sh` — установка `opencode` (extra),
+  `opencode-desktop-bin` и `openwork` (AUR); `--beta` переключает CLI на
+  AUR-пакет `opencode-beta`, `--no-openwork` отключает OpenWork. Имена
+  пакетов задаются здесь.
 - `scripts/link-config.sh` — симлинки каждого элемента `config/` в
   `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`; `--unlink` удаляет только
   ссылки, ведущие в этот репозиторий.
