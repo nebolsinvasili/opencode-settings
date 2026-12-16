@@ -34,6 +34,8 @@ or two rules contradict each other, stop and ask the user.
 - MUST create a feature branch for each task unless the user says otherwise.
 - MUST commit after a completed task using Conventional Commits with a Russian description.
 - MUST use a git worktree for large tasks.
+- MUST use SSH for all git remote operations (fetch, pull, push); NEVER use HTTPS remotes.
+- NEVER change `git remote` URLs or `git config`; ask the user to change them.
 - MUST NOT add or modify tests unless the user asks.
 
 ## Code quality

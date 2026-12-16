@@ -40,6 +40,8 @@ These instructions apply to every project. Mandatory safety rules are in
 - Create a feature branch for each task unless the user says otherwise.
 - Use a git worktree for large tasks.
 - Stop and ask if there are uncommitted changes you did not make.
+- Use SSH for all git operations with remotes (fetch, pull, push); never use HTTPS remotes.
+- Never change `git remote` URLs or `git config`; ask the user to change them.
 
 ## Web
 
