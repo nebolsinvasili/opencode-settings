@@ -1,1 +1,19 @@
-{}
+{
+  "apimira": {
+    "name": "apimira",
+    "env": [
+      "APIMIRA_API_KEY"
+    ],
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": {
+      "baseURL": "https://apimira.com/v1"
+    },
+    "models": {
+      "deepseek/deepseek-v4.1-flash": {},
+      "deepseek/deepseek-v4.1-flash-1017": {},
+      "deepseek/deepseek-v4-pro": {},
+      "deepseek/deepseek-v4-pro-0813": {},
+      "deepseek/deepseek-v4-flash": {}
+    }
+  }
+}

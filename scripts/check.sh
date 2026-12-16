@@ -21,6 +21,13 @@ main() {
     [[ -f "$PROJECT_DIR/config/cli.json" ]] || die "Нет config/cli.json"
     [[ -f "$PROJECT_DIR/providers/providers.json" ]] || die "Нет providers/providers.json"
 
+    [[ -f "$PROJECT_DIR/config/AGENTS.md" ]] || die "Нет config/AGENTS.md"
+    [[ -f "$PROJECT_DIR/config/rules.md" ]] || die "Нет config/rules.md"
+    [[ -d "$PROJECT_DIR/config/agents" ]] || die "Нет каталога config/agents"
+    [[ -d "$PROJECT_DIR/config/commands" ]] || die "Нет каталога config/commands"
+    [[ -d "$PROJECT_DIR/config/skills" ]] || die "Нет каталога config/skills"
+    log_ok "Глобальные инструкции, агенты и команды"
+
     jq empty "$PROJECT_DIR/config/cli.json"
     log_ok "config/cli.json"
 
