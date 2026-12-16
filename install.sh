@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Установка OpenCode на Arch Linux и подключение глобальной конфигурации.
+# Установка OpenCode и OpenWork на Arch Linux и подключение глобальной конфигурации.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -11,7 +11,7 @@ PACKAGE_ARGS=()
 
 usage() {
     cat <<'EOF'
-Установка OpenCode на Arch Linux.
+Установка OpenCode и OpenWork на Arch Linux.
 
 Использование: ./install.sh [опции]
 
@@ -21,11 +21,13 @@ usage() {
   --beta           CLI из AUR (opencode-beta) вместо официального opencode
   --no-cli         Не устанавливать OpenCode CLI
   --no-desktop     Не устанавливать OpenCode Desktop
+  --no-openwork    Не устанавливать OpenWork
   --desktop-only   Только OpenCode Desktop
   -h, --help       Показать эту справку
 
-Без опций устанавливаются opencode (репозиторий extra) и
-opencode-desktop-bin (AUR), затем конфигурация подключается симлинками.
+Без опций устанавливаются opencode (репозиторий extra),
+opencode-desktop-bin (AUR) и openwork (AUR), затем конфигурация
+подключается симлинками.
 EOF
 }
 
@@ -39,7 +41,7 @@ while [[ $# -gt 0 ]]; do
             PACKAGES_ONLY=true
             shift
             ;;
-        --beta|--no-cli|--no-desktop|--desktop-only)
+        --beta|--no-cli|--no-desktop|--no-openwork|--desktop-only)
             PACKAGE_ARGS+=("$1")
             shift
             ;;

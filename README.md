@@ -1,8 +1,8 @@
 # opencode-settings
 
 Установка и глобальная настройка OpenCode v2 на Arch Linux. В одном
-репозитории: скрипты установки CLI и Desktop, а также глобальные конфиги,
-которые подключаются в `~/.config/opencode` симлинками.
+репозитории: скрипты установки CLI, Desktop и OpenWork, а также глобальные
+конфиги, которые подключаются в `~/.config/opencode` симлинками.
 
 ## Требования
 
@@ -19,8 +19,8 @@ cd ~/repo/opencode-settings
 ./install.sh
 ```
 
-Скрипт установит `opencode` из репозитория `extra`,
-`opencode-desktop-bin` из AUR и подключит конфигурацию.
+Скрипт установит `opencode` из репозитория `extra`, `opencode-desktop-bin`
+и `openwork` из AUR и подключит конфигурацию.
 
 ## Что устанавливается
 
@@ -29,6 +29,12 @@ cd ~/repo/opencode-settings
 | OpenCode CLI    | `opencode`            | extra             |
 | OpenCode CLI β  | `opencode-beta`       | AUR (с `--beta`)  |
 | OpenCode Desktop| `opencode-desktop-bin`| AUR               |
+| OpenWork        | `openwork`            | AUR               |
+
+OpenWork — десктопное приложение (Tauri), открытая альтернатива Claude
+Cowork. Пакет собирается из исходников, поэтому первая установка может
+занять время; зависимости подтянет AUR-помощник. Отключить установку
+можно флагом `--no-openwork`.
 
 Версия официального CLI может отставать от Desktop. Если нужна свежая
 ветка 2.x для обоих, используйте `./install.sh --beta` (при установленном
@@ -181,6 +187,7 @@ make render        # применить providers.json к opencode.jsonc
 --beta           CLI из AUR (opencode-beta) вместо официального opencode
 --no-cli         не устанавливать CLI
 --no-desktop     не устанавливать Desktop
+--no-openwork    не устанавливать OpenWork
 --desktop-only   только Desktop
 --link-only      только подключить конфигурацию
 --packages-only  только установить пакеты
@@ -200,7 +207,7 @@ git -C ~/repo/opencode-settings pull   # конфигурация
 
 ```bash
 make unlink
-sudo pacman -Rns opencode opencode-desktop-bin
+sudo pacman -Rns opencode opencode-desktop-bin openwork
 ```
 
 `make unlink` удаляет только ссылки, ведущие в этот репозиторий; обычные

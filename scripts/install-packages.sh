@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Установка OpenCode CLI и OpenCode Desktop на Arch Linux.
+# Установка OpenCode CLI, OpenCode Desktop и OpenWork на Arch Linux.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,12 +9,14 @@ source "$PROJECT_DIR/lib/common.sh"
 CLI_PACKAGE="opencode"
 WITH_CLI=true
 WITH_DESKTOP=true
+WITH_OPENWORK=true
 
 DESKTOP_PACKAGE="opencode-desktop-bin"
+OPENWORK_PACKAGE="openwork"
 
 usage() {
     cat <<'EOF'
-Установка OpenCode для Arch Linux.
+Установка OpenCode и OpenWork для Arch Linux.
 
 Использование: scripts/install-packages.sh [опции]
 
@@ -22,6 +24,7 @@ usage() {
   --beta           Установить CLI из AUR (opencode-beta) вместо официального opencode
   --no-cli         Не устанавливать OpenCode CLI
   --no-desktop     Не устанавливать OpenCode Desktop
+  --no-openwork    Не устанавливать OpenWork
   --desktop-only   Только OpenCode Desktop (то же, что --no-cli)
   -h, --help       Показать эту справку
 EOF
@@ -39,6 +42,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         --no-desktop)
             WITH_DESKTOP=false
+            shift
+            ;;
+        --no-openwork)
+            WITH_OPENWORK=false
             shift
             ;;
         --desktop-only)
@@ -82,13 +89,13 @@ install_aur() {
 }
 
 main() {
-    [[ "$WITH_CLI" == true || "$WITH_DESKTOP" == true ]] || die "Нечего устанавливать: CLI и Desktop отключены."
+    [[ "$WITH_CLI" == true || "$WITH_DESKTOP" == true || "$WITH_OPENWORK" == true ]] || die "Нечего устанавливать: CLI, Desktop и OpenWork отключены."
 
     require_command pacman
     (( EUID != 0 )) || die "Не запускайте скрипт от root: sudo вызывается внутри."
 
     local helper=""
-    if [[ "$CLI_PACKAGE" != "opencode" || "$WITH_DESKTOP" == true ]]; then
+    if [[ "$CLI_PACKAGE" != "opencode" || "$WITH_DESKTOP" == true || "$WITH_OPENWORK" == true ]]; then
         helper="$(aur_helper)" || die "Нужен помощник AUR: установите yay или paru."
     fi
 
@@ -106,6 +113,10 @@ main() {
 
     if [[ "$WITH_DESKTOP" == true ]]; then
         install_aur "$helper" "$DESKTOP_PACKAGE"
+    fi
+
+    if [[ "$WITH_OPENWORK" == true ]]; then
+        install_aur "$helper" "$OPENWORK_PACKAGE"
     fi
 
     log_ok "Пакеты установлены."
