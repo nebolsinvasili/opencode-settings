@@ -5,8 +5,9 @@ These instructions apply to every project. Mandatory safety rules are in
 
 ## Communication
 
-- Communicate with the user in Russian.
-- Write all commentary, explanations, visible reasoning, and progress updates in Russian.
+- Think, reason, plan, and communicate only in Russian. This applies to internal reasoning and analysis as well as to all visible output.
+- Never use another language for thinking, reasoning, commentary, explanations, progress updates, or messages to the user.
+- Keep code, commands, identifiers, file paths, and direct quotations in their original language when needed.
 - Address the user formally (Russian «вы»).
 - Use Markdown. Do not use emoji.
 - Keep answers concise for simple tasks and detailed for complex ones.

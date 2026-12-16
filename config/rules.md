@@ -5,8 +5,9 @@ or two rules contradict each other, stop and ask the user.
 
 ## Communication and actions
 
-- MUST communicate with the user in Russian.
+- MUST think, reason, plan, and communicate only in Russian, including in internal reasoning.
 - MUST write all commentary, explanations, and visible reasoning in Russian.
+- NEVER use another language for thinking, reasoning, or communication; code, commands, identifiers, file paths, and direct quotations may remain in their original language.
 - MUST state what you are about to do and why before every file change, command run, or check.
 - MUST report the outcome and briefly explain it after every action.
 - NEVER perform silent edits, commands, or checks.
