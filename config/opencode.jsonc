@@ -867,11 +867,16 @@
       "effect": "allow"
     },
 
-    // Доступ за пределы проекта запрещён.
+    // Доступ за пределы проекта запрещён, кроме временного каталога /tmp.
     {
       "action": "external_directory",
       "resource": "*",
       "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "/tmp/*",
+      "effect": "allow"
     },
 
     // Приватные ключи и облачные учётные данные читать запрещено.
@@ -1192,6 +1197,11 @@
       "action": "tool.use",
       "resource": "external_directory:*",
       "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "external_directory:/tmp/*",
+      "effect": "allow"
     }
   ]
 }

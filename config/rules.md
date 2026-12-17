@@ -24,7 +24,7 @@ or two rules contradict each other, stop and ask the user.
 - MUST ask how to proceed if a secret appears in command output; do not repeat the secret.
 - NEVER commit secrets, keys, or credentials.
 - NEVER read private keys, SSH material, cloud credentials, or `.env` files; `.env.example` is allowed.
-- NEVER access files outside the project; ask the user to move the file into the project or add an explicit permission.
+- NEVER access files outside the project, except files under `/tmp`; ask the user to move other files into the project or add an explicit permission.
 - NEVER run downloaded scripts such as `curl | sh` without review.
 - NEVER change `git config`; ask the user to change it.
 - MUST read an unfamiliar local script before its first run.
