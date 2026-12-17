@@ -74,7 +74,7 @@ Cowork. Пакет собирается из исходников, поэтом�
   качество кода. Правила подключены автоматически.
 - В `config/opencode.jsonc` настроены permissions и policies: shell по
   умолчанию спрашивает подтверждение, безопасные команды чтения, поиска
-  (`find`, `fd`, `tree`, `yq`, `git grep`) и git-инспекции разрешены,
+  (`find`, `fd`, `tree`, `yq`, `sed`, `git grep`) и git-инспекции разрешены,
   локальные скрипты (`./*.sh`, `scripts/*.sh`) запускаются без запроса,
   кроме опасных (`install.sh`, `install-packages.sh`, `add-provider.sh`,
   `free-models.sh --enable`, `link-config.sh`, `render-providers.sh`),

@@ -45,11 +45,11 @@ These instructions apply to every project. Mandatory safety rules are in
 
 ## Local scripts and read-only commands
 
-- Local project scripts (`./*.sh`, `scripts/*.sh`) and read-only search/read commands (`find`, `fd`, `tree`, `yq`, `git grep`) may be run without asking when they are safe.
+- Local project scripts (`./*.sh`, `scripts/*.sh`) and read-only search/read commands (`find`, `fd`, `tree`, `yq`, `sed`, `git grep`) may be run without asking when they are safe.
 - Before running an unfamiliar local script for the first time, read it.
 - If a script uses `sudo`, installs packages, touches the network, deletes files, publishes, runs migrations, changes system state, or is otherwise serious, stop and ask before running it.
 - Never run scripts located outside the project.
-- Treat `find`/`fd` execution or deletion flags, `tree -o`, and `yq -i` as potentially destructive: ask before using them.
+- Treat `find`/`fd` execution or deletion flags, `tree -o`, `yq -i`, and `sed -i`/`--in-place` as potentially destructive: ask before using them.
 
 ## Web
 

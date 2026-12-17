@@ -30,7 +30,7 @@ or two rules contradict each other, stop and ask the user.
 - MUST read an unfamiliar local script before its first run.
 - MUST ask before running a local script that uses `sudo`, installs packages, uses the network, deletes files, publishes, runs migrations, or changes system state.
 - NEVER run scripts located outside the project.
-- MUST ask before using destructive flags of read/search commands (`find -delete`/`-exec`/`-ok`/`-fprint`/`-fls`, `fd -x`/`--exec`/`-X`/`--exec-batch`, `tree -o`, `yq -i`).
+- MUST ask before using destructive flags of read/search commands (`find -delete`/`-exec`/`-ok`/`-fprint`/`-fls`, `fd -x`/`--exec`/`-X`/`--exec-batch`, `tree -o`, `yq -i`, `sed -i`/`--in-place`).
 
 ## Git
 

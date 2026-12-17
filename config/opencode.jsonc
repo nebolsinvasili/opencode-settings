@@ -170,6 +170,11 @@
     },
     {
       "action": "shell",
+      "resource": "sed *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
       "resource": "diff *",
       "effect": "allow"
     },
@@ -402,6 +407,26 @@
     {
       "action": "shell",
       "resource": "yq * -i*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sed -i*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sed * -i*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sed --in-place*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sed * --in-place*",
       "effect": "ask"
     },
 
@@ -995,7 +1020,17 @@
       "effect": "allow"
     },
 
-    // Веб-поиск и скиллы разрешены.
+    // Поиск по файлам и веб-поиск разрешены.
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
     {
       "action": "websearch",
       "resource": "*",
