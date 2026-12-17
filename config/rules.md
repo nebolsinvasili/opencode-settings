@@ -27,6 +27,10 @@ or two rules contradict each other, stop and ask the user.
 - NEVER access files outside the project; ask the user to move the file into the project or add an explicit permission.
 - NEVER run downloaded scripts such as `curl | sh` without review.
 - NEVER change `git config`; ask the user to change it.
+- MUST read an unfamiliar local script before its first run.
+- MUST ask before running a local script that uses `sudo`, installs packages, uses the network, deletes files, publishes, runs migrations, or changes system state.
+- NEVER run scripts located outside the project.
+- MUST ask before using destructive flags of read/search commands (`find -delete`/`-exec`/`-ok`/`-fprint`/`-fls`, `fd -x`/`--exec`/`-X`/`--exec-batch`, `tree -o`, `yq -i`).
 
 ## Git
 

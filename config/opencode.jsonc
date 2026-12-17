@@ -316,6 +316,301 @@
       "effect": "allow"
     },
 
+    // Безопасные команды чтения и поиска.
+    {
+      "action": "shell",
+      "resource": "find *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "fd *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tree *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "yq *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git grep *",
+      "effect": "allow"
+    },
+
+    // Опасные флаги чтения/поиска, меняющие файлы или выполняющие команды.
+    {
+      "action": "shell",
+      "resource": "find * -delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -exec*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -ok*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -fprint*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -fls*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "fd * -x*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "fd * --exec*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "fd * -X*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "fd * --exec-batch*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "tree * -o*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "yq -i*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "yq * -i*",
+      "effect": "ask"
+    },
+
+    // Локальные скрипты проекта запускаются без запроса, кроме опасных.
+    {
+      "action": "shell",
+      "resource": "./*.sh*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash ./*.sh*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh ./*.sh*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "zsh ./*.sh*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/*.sh*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/*.sh*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sh scripts/*.sh*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "zsh scripts/*.sh*",
+      "effect": "allow"
+    },
+
+    // Опасные локальные скрипты требуют подтверждения.
+    {
+      "action": "shell",
+      "resource": "./install.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bash ./install.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sh ./install.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "zsh ./install.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/install-packages.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/install-packages.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sh scripts/install-packages.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "zsh scripts/install-packages.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/add-provider.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/add-provider.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sh scripts/add-provider.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "zsh scripts/add-provider.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/free-models.sh --enable*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/free-models.sh --enable*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/link-config.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/link-config.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sh scripts/link-config.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "zsh scripts/link-config.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/render-providers.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/render-providers.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sh scripts/render-providers.sh*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "zsh scripts/render-providers.sh*",
+      "effect": "ask"
+    },
+
+    // Безопасные подкоманды скриптов снова разрешены после общего ask.
+    {
+      "action": "shell",
+      "resource": "scripts/add-provider.sh --list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/add-provider.sh --list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/add-provider.sh --help*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/add-provider.sh --help*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/free-models.sh --check*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/free-models.sh --check*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/free-models.sh --list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/free-models.sh --list*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "scripts/free-models.sh --help*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "bash scripts/free-models.sh --help*",
+      "effect": "allow"
+    },
+
     // Опасные команды: подтверждение или запрет.
     {
       "action": "shell",
